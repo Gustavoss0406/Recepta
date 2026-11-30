@@ -16,6 +16,15 @@ export interface Perfil {
   pulados: string[];
 }
 
+/** What to say in an emergency depends on who the patient is (people, animals, mental health). */
+export function orientacaoEmergencia(segmento?: string, plantao?: string): string {
+  const s = norm(segmento ?? "");
+  const tel = plantao && !ehNao(plantao) ? ` ou ligue para o nosso plantão, ${plantao}` : "";
+  if (/veterin|pet|animal|vet\b/.test(s)) return `Se for uma emergência com o seu animal, leve ele agora ao pronto-socorro veterinário mais próximo${tel}.`;
+  if (/psicolog|psiquiatr|terapia|saude mental/.test(s)) return "Se você estiver em risco agora, ligue para o CVV no 188, que atende 24 horas, ou para o SAMU no 192. Você não está sozinho.";
+  return `Se for uma emergência, ligue agora para o SAMU, no 192, ou vá ao pronto-socorro mais próximo${tel}.`;
+}
+
 export const perfilVazio = (): Perfil => ({ campos: {}, regras: [], pulados: [] });
 
 export const norm = (x: string) =>

@@ -295,7 +295,7 @@ export default async function AgentePage({
               <SecaoEmpresa config={cfg} acao={acao("empresa")} />
             </div>
           )}
-          {aba === "voz" && <PlaygroundVoz vozInicial={cfg.voz.vozId} />}
+          {aba === "voz" && <PlaygroundVoz vozInicial={cfg.voz.vozId} saudacao={cfg.comportamento.saudacao} />}
           {aba === "voz" && (
             <SecaoVoz
               config={cfg}

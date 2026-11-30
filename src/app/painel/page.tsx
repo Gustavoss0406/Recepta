@@ -172,7 +172,7 @@ export default async function InicioPage({ searchParams }: { searchParams: Promi
         fotos={["atendimento", "headset", "clinica", "imobiliaria", "restaurante", "petshop"].map(foto).filter((x): x is string => Boolean(x))}
       />
       <section className={cn(COLUNA, "pt-8 sm:pt-12")}>
-        <PromptRecepta nome={s.usuario.nome.split(" ")[0]} agenteId={agente?.id ?? null} />
+        <PromptRecepta nome={s.usuario.nome.split(" ")[0]} agenteId={agente?.id ?? null} nicho={agente?.nicho} />
         <nav aria-label="Atalhos" className="mx-auto mt-8 grid max-w-[820px] grid-cols-4 gap-y-5 sm:grid-cols-8">
           {ATALHOS(agente?.id).map((a) => (
             <Link key={a.rotulo} href={a.href} className="group flex flex-col items-center gap-2 text-center">

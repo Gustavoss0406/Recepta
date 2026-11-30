@@ -90,10 +90,11 @@ export default function Home() {
       <section className="container-page pt-16 pb-10 sm:pt-24">
         <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <h1 className="display-hero max-w-xl text-ink">Sua empresa atende toda ligação. Sempre.</h1>
+            <p className="eyebrow">Para clínicas, consultórios, estética e imobiliárias</p>
+            <h1 className="display-hero mt-3 max-w-xl text-ink">Nenhum paciente ou cliente fica sem resposta. Nem às 22h.</h1>
             <div className="mt-8 flex flex-wrap gap-2">
               <Link href="/criar-conta" className="btn btn-primary">
-                Criar minha recepcionista
+                Começar piloto grátis de 14 dias
               </Link>
               <Link href="/precos" className="btn btn-secondary">
                 Ver preços
@@ -101,7 +102,7 @@ export default function Home() {
             </div>
           </div>
           <p className="lead max-w-md text-ink lg:justify-self-end">
-            Uma recepcionista que atende toda ligação, agenda e tira dúvidas 24 horas por dia e, na dúvida, passa o caso pronto para sua equipe. Em português natural, com mensalidade em reais e minuto extra com preço claro.
+            Atende ligações e WhatsApp, marca consultas e visitas direto na agenda e, na dúvida, passa o caso pronto pra sua equipe. Teste 14 dias com o seu número, sem cartão, e veja no relatório quantos clientes ela salvou.
           </p>
         </div>
         <div className="mt-12">
@@ -113,8 +114,8 @@ export default function Home() {
       <section id="nichos" className="rule-t">
         <div className="container-page flex flex-wrap items-end justify-between gap-4 pt-20 pb-8">
           <div>
-            <p className="eyebrow">Para quem vive do telefone</p>
-            <h2 className="mt-3 display-section max-w-xl">Uma recepcionista pronta para o seu tipo de negócio</h2>
+            <p className="eyebrow">Onde ela já sabe trabalhar</p>
+            <h2 className="mt-3 display-section max-w-xl">Pronta para clínicas, estética e imobiliárias, do jeito de cada uma</h2>
           </div>
           <Link href="/criar-conta" className="btn btn-sm btn-secondary">
             Ver modelos prontos

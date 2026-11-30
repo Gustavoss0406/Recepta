@@ -51,11 +51,16 @@ export function FaixaAnuncio({ id, texto, destaque, href, acao, fotos }: { id: s
 }
 
 /** "Como a Recepta pode ajudar, Gustavo?" — asks the configuration assistant in plain words. */
-export function PromptRecepta({ nome, agenteId }: { nome: string; agenteId: string | null }) {
+export function PromptRecepta({ nome, agenteId, nicho }: { nome: string; agenteId: string | null; nicho?: string }) {
   const [texto, setTexto] = useState("");
   const [ouvindo, setOuvindo] = useState(false);
   const router = useRouter();
-  const sugestoes = ["Quando pedirem desconto, passe pra mim", "Atenda também aos sábados até meio-dia", "Seja mais descontraída", "Explique o estacionamento"];
+  const sugestoes =
+    nicho === "imobiliaria"
+      ? ["Acima de 1 milhão, passe pro corretor sênior", "Pergunte se vai usar financiamento", "Marque visitas também aos sábados", "Seja mais consultiva"]
+      : nicho === "restaurante"
+        ? ["Reservas só até 10 pessoas", "Ofereça o cardápio do dia", "Grupos grandes vão pro gerente", "Seja mais descontraída"]
+        : ["Explique o valor particular quando o convênio não for aceito", "Encaixe urgências no mesmo dia", "Seja mais acolhedora", "Lembre do preparo antes do procedimento"];
   const enviar = (t = texto) => {
     const v = t.trim();
     if (!v) return;

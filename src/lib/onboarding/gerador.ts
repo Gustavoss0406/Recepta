@@ -1,5 +1,5 @@
 import type { Aresta, No, TipoNo, Workflow } from "@/lib/agent/workflow";
-import { brl, ehNao, lista, lerHorario, type Perfil } from "./perfil";
+import { brl, ehNao, lista, lerHorario, orientacaoEmergencia, type Perfil } from "./perfil";
 
 /** A themed column of the canvas (also where the builder cursors fly to). */
 export interface Secao {
@@ -405,7 +405,7 @@ export function gerarFluxo(p: Perfil): FluxoGerado {
       liga("conv_particular", FECH, "O paciente vai pensar");
     }
     novaFaixa("urgencia", "Urgência");
-    add("urg_orienta", "falar", "Orientar emergência", "Se for uma emergência, ligue agora para o SAMU, no 192, ou vá ao pronto-socorro mais próximo.");
+    add("urg_orienta", "falar", "Orientar emergência", orientacaoEmergencia(f.segmento, f.plantao_numero));
     for (const r of recepcoes) liga(r, "urg_orienta", "O paciente descreve emergência ou sintoma grave (dor forte, sangramento, falta de ar, desmaio)");
     add("urg_estado", "atualizar_estado", "Marcar urgência", "urgencia=alta");
     liga("urg_orienta", "urg_estado");

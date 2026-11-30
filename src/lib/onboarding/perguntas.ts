@@ -335,10 +335,10 @@ export const PERGUNTAS: Pergunta[] = [
     categoria: "clinica",
     chaves: ["urgencia_orientacao"],
     texto: () => "Se alguém ligar com dor forte ou sintoma grave, o que eu falo? Eu nunca dou orientação médica, tá?",
-    ajuda: "O padrão é orientar o SAMU (192) ou pronto-socorro e avisar a equipe na hora.",
+    ajuda: "O padrão é orientar o atendimento de emergência certo (SAMU 192, pronto-socorro veterinário ou CVV 188, conforme o seu ramo) e avisar a equipe na hora.",
     chips: () => ["Orienta o 192 e me avisa", "Encaixa no mesmo dia"],
     extrair: texto("urgencia_orientacao"),
-    padrao: () => ({ urgencia_orientacao: "orientar SAMU 192 ou pronto-socorro e avisar a equipe" }),
+    padrao: () => ({ urgencia_orientacao: "orientar o atendimento de emergência e avisar a equipe" }),
   },
   {
     id: "cli_retorno",

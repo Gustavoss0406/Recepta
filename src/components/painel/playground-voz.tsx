@@ -17,7 +17,7 @@ const COMECE = [
 ];
 
 /** ElevenLabs-style text-to-speech playground for the receptionist's voice. */
-export function PlaygroundVoz({ vozInicial }: { vozInicial: string }) {
+export function PlaygroundVoz({ vozInicial, saudacao }: { vozInicial: string; saudacao?: string }) {
   const [voz, setVoz] = useState(vozInicial);
   const [texto, setTexto] = useState("");
   const [estabilidade, setEstabilidade] = useState(0.38);
@@ -26,6 +26,7 @@ export function PlaygroundVoz({ vozInicial }: { vozInicial: string }) {
   const [erro, setErro] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
   const v = VOICES.find((x) => x.id === voz) ?? VOICES[0];
+  const comece = COMECE.map((c) => (c.rotulo === "Saudação" && saudacao ? { ...c, texto: saudacao } : c));
 
   const gerar = async () => {
     setGerando(true);
@@ -61,7 +62,7 @@ export function PlaygroundVoz({ vozInicial }: { vozInicial: string }) {
           <div className="mt-4">
             <p className="text-sm text-muted-foreground">Comece com</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {COMECE.map((c) => (
+              {comece.map((c) => (
                 <button key={c.rotulo} type="button" onClick={() => setTexto(c.texto)} className="flex items-center gap-1.5 rounded-[10px] border border-border px-3 py-1.5 text-sm hover:bg-accent">
                   <c.icone size={14} /> {c.rotulo}
                 </button>

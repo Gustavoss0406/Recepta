@@ -221,3 +221,13 @@ describe("onboarding em conversa", () => {
     expect(roteiro({ campos: {}, regras: [], pulados: [] }).every((q) => q.camada === "base")).toBe(true);
   });
 });
+
+describe("urgência certa para cada ramo", () => {
+  it("veterinária não manda pro SAMU; psicologia orienta o CVV", async () => {
+    const { orientacaoEmergencia } = await import("./perfil");
+    expect(orientacaoEmergencia("Clínica veterinária 24h", "(47) 99999-0000")).toMatch(/pronto-socorro veterinário.*99999/);
+    expect(orientacaoEmergencia("Clínica veterinária")).not.toMatch(/SAMU/);
+    expect(orientacaoEmergencia("Consultório de psicologia")).toMatch(/CVV no 188/);
+    expect(orientacaoEmergencia("Clínica odontológica")).toMatch(/SAMU, no 192/);
+  });
+});
