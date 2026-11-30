@@ -82,7 +82,7 @@ const FAQ = [
 ];
 
 export default function Home() {
-  const preview = PLANS.filter((p) => ["start", "pro", "business"].includes(p.id));
+  const preview = PLANS.filter((p) => ["essencial", "start", "pro"].includes(p.id));
 
   return (
     <div className="grid-frame">
@@ -101,7 +101,7 @@ export default function Home() {
             </div>
           </div>
           <p className="lead max-w-md text-ink lg:justify-self-end">
-            Uma recepcionista que atende toda ligação, agenda e tira dúvidas 24 horas por dia e, na dúvida, passa o caso pronto para sua equipe. Em português natural, por um preço fixo em reais.
+            Uma recepcionista que atende toda ligação, agenda e tira dúvidas 24 horas por dia e, na dúvida, passa o caso pronto para sua equipe. Em português natural, com mensalidade em reais e minuto extra com preço claro.
           </p>
         </div>
         <div className="mt-12">
@@ -356,7 +356,7 @@ export default function Home() {
       <section className="rule-t">
         <div className="container-page py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="display-section max-w-lg">Preço fixo em reais, com tudo incluso</h2>
+            <h2 className="display-section max-w-lg">Mensalidade em reais, sem surpresa no fim do mês</h2>
             <Link href="/precos" className="btn btn-sm btn-secondary">
               Comparar planos
             </Link>

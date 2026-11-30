@@ -17,7 +17,7 @@ export default function CriarContaPage() {
   return (
     <>
       <h1 className="display-section">Crie sua conta</h1>
-      <p className="mt-2 text-[0.9375rem] text-muted-foreground">7 dias grátis com 30 minutos de ligação. Sem cartão.</p>
+      <p className="mt-2 text-[0.9375rem] text-muted-foreground">Piloto grátis de 14 dias atendendo de verdade, com o seu número. Sem cartão.</p>
       <form action={acao} className="mt-8 space-y-4">
         <Erro mensagem={estado?.erro} />
         <Campo label="Seu nome" name="nome" autoComplete="name" defaultValue={c.nome} />

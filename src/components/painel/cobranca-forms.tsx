@@ -28,7 +28,7 @@ export function EscolherPlano({ planos, atual, podeGerenciar }: { planos: PlanoV
           </button>
         ))}
       </div>
-      <div className="grid gap-2 md:grid-cols-3">
+      <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
         {planos.map((p) => (
           <form key={p.id} action={acao} className={`flex flex-col rounded-[16px] p-5 ${p.featured ? "bg-dark text-white" : "panel"}`}>
             <input type="hidden" name="plano" value={p.id} />

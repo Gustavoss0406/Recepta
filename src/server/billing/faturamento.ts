@@ -68,8 +68,10 @@ export async function fecharCiclosVencidos(agora = new Date()) {
   for (const a of vencidas) {
     const uso = await usoDoCiclo(a.orgId, a.inicioCiclo, a.fimCiclo);
     const encerrado = itensFatura(a.planoId as PlanId, a.ciclo, uso).slice(1); // overage + peak only
-    const proximo = itensFatura(a.planoId as PlanId, a.ciclo, { minutos: 0, minutosPico: 0, minutosTeste: 0 });
     const novoInicio = a.fimCiclo;
+    // seasonal pause: the next cycle's monthly fee isn't charged while it falls inside the pause
+    const pausado = Boolean(a.pausaInicio && a.pausaFim && novoInicio >= a.pausaInicio && novoInicio < a.pausaFim);
+    const proximo = pausado ? [] : itensFatura(a.planoId as PlanId, a.ciclo, { minutos: 0, minutosPico: 0, minutosTeste: 0 });
     const novoFim = fimDoCiclo(novoInicio, a.ciclo);
     faturas.push(await emitirFatura(a.orgId, [...encerrado, ...proximo], a.inicioCiclo, a.fimCiclo, agora));
     await db.update(schema.assinaturas).set({ inicioCiclo: novoInicio, fimCiclo: novoFim }).where(eq(schema.assinaturas.id, a.id));

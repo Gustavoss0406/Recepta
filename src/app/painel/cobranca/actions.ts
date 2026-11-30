@@ -16,7 +16,7 @@ export async function escolherPlano(_: R, fd: FormData): Promise<R> {
   const s = await exigirPermissao("gerenciarCobranca");
   const plano = String(fd.get("plano")) as PlanId;
   const ciclo = fd.get("ciclo") === "anual" ? "anual" : "mensal";
-  if (!["start", "pro", "business"].includes(plano)) return { erro: "Plano inválido" };
+  if (!["essencial", "start", "pro", "business"].includes(plano)) return { erro: "Plano inválido" };
   const f = await assinarPlano(s.org.id, plano, ciclo);
   await getDb().insert(schema.auditoria).values({ orgId: s.org.id, usuarioId: s.usuario.id, acao: "plano.alterado", detalhes: { plano, ciclo } });
   revalidatePath("/painel", "layout");
@@ -45,4 +45,26 @@ export async function pagarSimulado(faturaId: string) {
   await registrarPagamento(f.id);
   revalidatePath("/painel", "layout");
   redirect("/painel/cobranca?pago=1");
+}
+
+export async function acaoPausar(meses: 1 | 2) {
+  const s = await exigirPermissao("gerenciarCobranca");
+  const { pausarPlano } = await import("@/server/billing/pausa");
+  try {
+    await pausarPlano(s.org.id, meses);
+  } catch (e) {
+    redirect(`/painel/cobranca?pausa=${encodeURIComponent(e instanceof Error ? e.message : "erro")}`);
+  }
+  revalidatePath("/painel/cobranca");
+}
+
+export async function acaoCancelarPausa() {
+  const s = await exigirPermissao("gerenciarCobranca");
+  const { cancelarPausa } = await import("@/server/billing/pausa");
+  try {
+    await cancelarPausa(s.org.id);
+  } catch (e) {
+    redirect(`/painel/cobranca?pausa=${encodeURIComponent(e instanceof Error ? e.message : "erro")}`);
+  }
+  revalidatePath("/painel/cobranca");
 }

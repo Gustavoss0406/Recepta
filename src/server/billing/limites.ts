@@ -1,5 +1,6 @@
 import { orgIlimitada } from "./ilimitado";
 import "server-only";
+import { emPausa } from "./pausa";
 import { and, count, eq, lt, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db/client";
 import { getPlan, type PlanId } from "@/lib/pricing/plans";
@@ -49,6 +50,7 @@ export async function deveAtenderSoRecado(orgId: string): Promise<boolean> {
   if (orgIlimitada(orgId)) return false;
   const r = await resumoCobranca(orgId);
   if (r.estado === "teto") return true;
+  if (emPausa(r.assinatura)) return true;
   if (r.assinatura.status === "trial" && (r.estado === "esgotada" || r.assinatura.fimCiclo < new Date())) return true;
   return false;
 }

@@ -9,7 +9,7 @@ import { formatBRL, formatBRLRound, formatInt } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Preços",
-  description: "Planos com número, minutos, voz e inteligência artificial inclusos. Preço fixo em reais.",
+  description: "Mensalidade em reais com minutos inclusos e minuto extra com preço claro. Piloto grátis de 14 dias."
 };
 
 const FAQ = [
@@ -57,15 +57,15 @@ export default async function PrecosPage() {
     <div className="grid-frame">
       <section className="container-page relative isolate pt-16 pb-12 sm:pt-24">
         <FundoFotos slugs={["clinica", "restaurante", "salao"]} />
-        <h1 className="display-hero max-w-2xl">Preço fixo em reais, com tudo incluso</h1>
+        <h1 className="display-hero max-w-2xl">Mensalidade em reais. Sem surpresa no fim do mês.</h1>
         <p className="mt-6 lead max-w-xl text-body">
-          Número, minutos, voz, transcrição e inteligência artificial num só valor. Sem dólar, sem IOF e sem conta de
-          telefonia separada.
+          A mensalidade inclui número ou desvio, minutos, voz, transcrição e IA. Passou da franquia, o minuto extra tem preço
+          fixo e você é avisado em 80% e 100%. Sem dólar, sem IOF, sem fidelidade, e dá para pausar nos meses calmos.
         </p>
       </section>
 
       <section className="container-page pb-24">
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((p) => (
             <article
               key={p.id}

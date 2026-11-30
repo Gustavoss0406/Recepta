@@ -21,12 +21,12 @@ beforeAll(async () => {
 });
 
 describe("Conta e trial", () => {
-  it("cria usuário, organização (dono) e trial de 7 dias", async () => {
+  it("cria usuário, organização (dono) e piloto de 14 dias", async () => {
     const { orgId } = await criarConta({ nome: "Ana", email: "Ana@Clinica.com", senha: "senhaforte1", empresa: "Clínica Sorriso", nicho: "clinica" });
     const a = await obterAssinatura(orgId);
     expect(a.planoId).toBe("teste");
     expect(a.status).toBe("trial");
-    expect(Math.round((a.fimCiclo.getTime() - a.inicioCiclo.getTime()) / 86_400_000)).toBe(7);
+    expect(Math.round((a.fimCiclo.getTime() - a.inicioCiclo.getTime()) / 86_400_000)).toBe(14);
   });
 
   it("não deixa duplicar e-mail e autentica normalizando", async () => {
@@ -102,7 +102,7 @@ describe("Regras de ciclo (puras)", () => {
     expect(estadoFranquia("start", "mensal", u(100), null)).toBe("ok");
     expect(estadoFranquia("start", "mensal", u(160), null)).toBe("alerta_80");
     expect(estadoFranquia("start", "mensal", u(200), null)).toBe("esgotada");
-    expect(estadoFranquia("teste", "mensal", u(30), null)).toBe("esgotada");
+    expect(estadoFranquia("teste", "mensal", u(100), null)).toBe("esgotada");
     // teto R$ 250: 197 + 54×0,99 = 250,46 ≥ 250
     expect(estadoFranquia("start", "mensal", u(254), 250)).toBe("teto");
   });

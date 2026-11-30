@@ -1,4 +1,4 @@
-export type PlanId = "teste" | "start" | "pro" | "business" | "enterprise";
+export type PlanId = "teste" | "essencial" | "start" | "pro" | "business" | "enterprise";
 
 export interface Plan {
   id: PlanId;
@@ -22,17 +22,31 @@ export interface Plan {
 export const PLANS: Plan[] = [
   {
     id: "teste",
-    name: "Teste grátis",
+    name: "Piloto grátis",
     priceBrl: 0,
-    includedMinutes: 30,
+    includedMinutes: 100,
     overageBrl: null,
     concurrency: 1,
     agents: 1,
     numbers: 0,
     seats: 1,
     fixedCostBrl: 0,
-    blurb: "7 dias para ouvir seu agente atendendo.",
-    features: ["30 minutos de teste", "Chamada pelo navegador", "1 agente", "Base de conhecimento pela URL do site"],
+    blurb: "14 dias atendendo de verdade, com o seu número. No fim, um relatório de quantas ligações ela salvou.",
+    features: ["14 dias e 100 minutos", "Desvio do seu número (só fora do horário, se quiser)", "Relatório de ligações salvas no fim", "Sem cartão de crédito"],
+  },
+  {
+    id: "essencial",
+    name: "Essencial",
+    priceBrl: 97,
+    includedMinutes: 80,
+    overageBrl: 1.19,
+    concurrency: 1,
+    agents: 1,
+    numbers: 0,
+    seats: 1,
+    fixedCostBrl: 10,
+    blurb: "Para quem só quer parar de perder ligação fora do horário.",
+    features: ["80 minutos/mês", "Desvio do seu número atual", "Recado e resumo no WhatsApp", "Pode pausar até 2 meses por ano"],
   },
   {
     id: "start",
@@ -50,8 +64,9 @@ export const PLANS: Plan[] = [
       "200 minutos/mês",
       "1 número local ou desvio do seu número",
       "2 chamadas simultâneas",
-      "Resumo de cada ligação no WhatsApp",
-      "Vozes brasileiras exclusivas",
+      "Agenda: marca, remarca e cancela",
+      "Atende também no WhatsApp",
+      "Pode pausar até 2 meses por ano",
     ],
   },
   {

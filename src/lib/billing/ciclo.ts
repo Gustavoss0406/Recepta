@@ -1,9 +1,10 @@
 import { getPlan, type Plan, type PlanId } from "@/lib/pricing/plans";
 
-export const TRIAL_DIAS = 7;
+export const TRIAL_DIAS = 14;
 export const MINUTOS_TESTE_GRATIS = 60;
 export const SIMULACOES_POR_PLANO: Record<PlanId, number> = {
   teste: 50,
+  essencial: 100,
   start: 200,
   pro: 1000,
   business: 5000,

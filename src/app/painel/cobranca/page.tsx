@@ -1,3 +1,4 @@
+import { acaoCancelarPausa, acaoPausar } from "./actions";
 import { FundoFotos } from "@/components/painel/capa";
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
@@ -15,7 +16,7 @@ export const metadata = { title: "Uso e cobrança" };
 
 const STATUS: Record<string, string> = { aberta: "Em aberto", paga: "Paga", vencida: "Vencida", cancelada: "Cancelada" };
 
-export default async function CobrancaPage({ searchParams }: { searchParams: Promise<{ pago?: string }> }) {
+export default async function CobrancaPage({ searchParams }: { searchParams: Promise<{ pago?: string; pausa?: string }> }) {
   const s = await exigirPermissao("verCobranca");
   const sp = await searchParams;
   const r = await resumoCobranca(s.org.id);
@@ -68,7 +69,7 @@ export default async function CobrancaPage({ searchParams }: { searchParams: Pro
       <Secao>
         <h2 className="mb-4 text-[0.9375rem] text-ink">{trial ? "Escolha seu plano" : "Trocar de plano"}</h2>
         <EscolherPlano
-          planos={PLANS.filter((p) => ["start", "pro", "business"].includes(p.id)).map((p) => ({
+          planos={PLANS.filter((p) => ["essencial", "start", "pro", "business"].includes(p.id)).map((p) => ({
             id: p.id,
             name: p.name,
             priceBrl: p.priceBrl!,
@@ -89,6 +90,36 @@ export default async function CobrancaPage({ searchParams }: { searchParams: Pro
         </Secao>
       )}
 
+      <Secao>
+        <div className="rounded-[16px] bg-white p-5 shadow-[var(--shadow-pill)]" data-testid="pausa-sazonal">
+          <h2 className="text-[0.9375rem] text-ink">Pausa sazonal</h2>
+          <p className="mt-1 max-w-xl text-sm text-muted-foreground">Mês fraco? Pause até 2 meses por ano sem pagar a mensalidade. A pausa começa no fim do ciclo já pago e, enquanto durar, a recepcionista só anota recados e passa pra sua equipe.</p>
+          {sp.pausa && <p className="mt-2 text-sm text-error">{sp.pausa}</p>}
+          {r.assinatura.pausaFim && r.assinatura.pausaFim > new Date() ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+              <span>
+                Pausa de {r.assinatura.pausaInicio!.toLocaleDateString("pt-BR")} até {r.assinatura.pausaFim.toLocaleDateString("pt-BR")}.
+              </span>
+              {r.assinatura.pausaInicio! > new Date() && (
+                <form action={acaoCancelarPausa}>
+                  <button type="submit" className="btn btn-secondary btn-sm">Cancelar pausa</button>
+                </form>
+              )}
+            </div>
+          ) : r.assinatura.status === "ativa" ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <form action={acaoPausar.bind(null, 1)}>
+                <button type="submit" className="btn btn-secondary btn-sm">Pausar 1 mês</button>
+              </form>
+              <form action={acaoPausar.bind(null, 2)}>
+                <button type="submit" className="btn btn-secondary btn-sm">Pausar 2 meses</button>
+              </form>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-muted-foreground">Disponível nos planos pagos.</p>
+          )}
+        </div>
+      </Secao>
       <Secao>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-[0.9375rem] text-ink">Faturas</h2>

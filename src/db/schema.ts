@@ -424,6 +424,11 @@ export const assinaturas = pgTable(
     tetoBrl: doublePrecision("teto_brl"),
     picoHabilitado: boolean("pico_habilitado").notNull().default(false),
     asaasAssinaturaId: text("asaas_assinatura_id"),
+    /** Seasonal pause: no monthly fee between these dates; the receptionist only takes messages. */
+    pausaInicio: ts("pausa_inicio"),
+    pausaFim: ts("pausa_fim"),
+    pausaMesesNoAno: integer("pausa_meses_no_ano").notNull().default(0),
+    pausaAno: integer("pausa_ano"),
     criadoEm: createdAt(),
   },
   (t) => [uniqueIndex("assinaturas_org_uq").on(t.orgId)],

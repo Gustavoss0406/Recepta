@@ -121,8 +121,10 @@ describe("Ledger de custo por chamada", () => {
 import { quote, recommendPlan } from "./recommend";
 
 describe("Recomendação de plano", () => {
-  it("uso baixo cai no Start", () => {
-    expect(recommendPlan(150).plan.id).toBe("start");
+  it("uso baixo cai no Essencial; acima de ~160 min o Start sai mais barato", () => {
+    expect(recommendPlan(60).plan.id).toBe("essencial");
+    expect(recommendPlan(150).plan.id).toBe("essencial");
+    expect(recommendPlan(250).plan.id).toBe("start");
   });
   it("troca para o Pro quando o excedente do Start passa do preço do Pro", () => {
     // Start a 500 min: 197 + 300*0.99 = 494 < 497 → Start; a 510 min: 503.9 > 497 → Pro

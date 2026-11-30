@@ -84,10 +84,10 @@ export function PriceCalculator() {
               {formatBRL(rec.effectivePerMinute)}/min
             </p>
             <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-sm text-white/60">Comparado a uma recepcionista CLT</p>
+              <p className="text-sm text-white/60">Comparado a uma recepcionista CLT (salário + encargos ≈ {formatBRLRound(RECEPCIONISTA_BRL_MES)}/mês, só em horário comercial)</p>
               <p className="mt-1 text-[0.9375rem]">
                 {rec.monthlyBrl < RECEPCIONISTA_BRL_MES
-                  ? `Economia de ${formatBRLRound(RECEPCIONISTA_BRL_MES - rec.monthlyBrl)} por mês, atendendo 24 horas`
+                  ? `Diferença de ${formatBRLRound(RECEPCIONISTA_BRL_MES - rec.monthlyBrl)} por mês. Ela não substitui sua equipe: cobre noite, fim de semana e horário de pico.`
                   : "Atendimento 24 horas, sem fila e sem ligação perdida"}
               </p>
             </div>
