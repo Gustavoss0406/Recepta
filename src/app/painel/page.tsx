@@ -263,6 +263,17 @@ export default async function InicioPage({ searchParams }: { searchParams: Promi
         </div>
       </header>
 
+      {cob.assinatura.status === "trial" && (
+        <div className={cn(COLUNA, "mt-10")}>
+          <Link href="/painel/relatorio" className="flex items-center justify-between gap-4 rounded-[16px] bg-gradient-to-r from-[#dcfce7] to-[#dbeafe] p-5 transition-opacity hover:opacity-90">
+            <div>
+              <p className="text-sm font-medium text-foreground">Seu piloto grátis termina em {Math.max(0, Math.ceil((cob.assinatura.fimCiclo.getTime() - Date.now()) / 86_400_000))} dias</p>
+              <p className="mt-0.5 text-sm text-[#3f3f46]">Veja quantas ligações ela já salvou e quanto isso vale em agendamentos.</p>
+            </div>
+            <span className="shrink-0 rounded-full bg-foreground px-3 py-1.5 text-sm text-white">Ver relatório</span>
+          </Link>
+        </div>
+      )}
       {(sp.publicado || !s.org.onboardingConcluido || alertas.length > 0) && (
         <div className={cn(COLUNA, "mt-5 space-y-2")}>
           {sp.publicado && (
