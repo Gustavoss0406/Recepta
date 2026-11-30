@@ -31,7 +31,7 @@ Anota e passa pendência, o que captura o lead. Não cota nem orienta, e isso é
 Erro de cobertura que vira reclamação contra mim. Vazamento de dado sensível. Segurado revoltado falando com robô no pior dia da vida dele. Empresa nova que some e leva meu histórico.
 
 ## 8. Interface e onboarding
-Visual limpo, e Pendências e Ligações vazias são claras. Mas o onboarding é uma conversa com um canvas de 127 etapas ao lado: para mim é ruído. No celular, o ícone "N" cobre o botão "Testar minha recepcionista".
+Visual limpo. Mas o onboarding é uma conversa com um canvas de 127 etapas ao lado: para mim é ruído. No celular, o ícone "N" cobre o botão "Testar minha recepcionista".
 
 ## 9. Frase final
 Vocês vendem preço fixo e tranquilidade; eu vendo confiança. Hoje não confio na voz nem no lugar onde os dados ficam.
