@@ -63,3 +63,12 @@ export async function onboardingConexoes(): Promise<string[]> {
     .where(and(eq(schema.integracoes.orgId, s.org.id), eq(schema.integracoes.status, "conectado")));
   return linhas.map((l) => (l.tipo === "google_agenda" ? "google" : l.tipo));
 }
+
+/** "Personalizar mais": unlocks the niche and advanced questions after the quick setup. */
+export async function onboardingPersonalizar(): Promise<Res> {
+  const s = await exigirPermissao("editarAgente");
+  const { continuarPersonalizando } = await import("@/lib/onboarding/conversa");
+  const e = continuarPersonalizando(await carregarOnboarding(s.org.id));
+  await salvarOnboarding(s.org.id, e);
+  return { estado: e };
+}

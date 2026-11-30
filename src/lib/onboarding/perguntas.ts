@@ -594,9 +594,16 @@ export function respondida(q: Pergunta, p: Perfil) {
 }
 
 /** Questions that apply to this business, in order (base → dinâmicas da categoria → avançadas). */
+/**
+ * Quick mode (default): only what a receptionist needs to start answering — about 7 questions, no
+ * jargon. The owner can choose "personalizar mais" afterwards for the niche and advanced questions.
+ */
+export const ESSENCIAIS = new Set(["negocio", "empresa", "site", "servicos", "horario", "agenda", "fora", "plantao", "pessoa", "transferir"]);
+
 export function roteiro(p: Perfil): Pergunta[] {
   const cat = p.campos.categoria as Categoria | undefined;
-  return PERGUNTAS.filter((q) => (!q.categoria || q.categoria === cat) && (q.camada === "base" || cat) && (!q.quando || q.quando(p) || respondida(q, p)));
+  const completo = p.campos.modo === "completo";
+  return PERGUNTAS.filter((q) => (completo || ESSENCIAIS.has(q.id)) && (!q.categoria || q.categoria === cat) && (q.camada === "base" || cat) && (!q.quando || q.quando(p) || respondida(q, p)));
 }
 
 export function proximaPergunta(p: Perfil): Pergunta | null {

@@ -7,7 +7,7 @@ import { categoriaDe, PERGUNTAS, roteiro } from "./perguntas";
 
 /** Answers each question with the scripted reply for its id (or skips it). */
 function conversar(respostas: Record<string, string | string[]>, limite = 60) {
-  let e: EstadoOnboarding = iniciar();
+  let e: EstadoOnboarding = iniciar("completo");
   const perguntas: string[] = [];
   const fila = Object.fromEntries(Object.entries(respostas).map(([k, v]) => [k, Array.isArray(v) ? [...v] : [v]]));
   for (let i = 0; i < limite && !e.concluido; i++) {
@@ -49,6 +49,26 @@ const IMOBILIARIA = {
   extra: ["Quando pedirem pra negociar comissão, passa pro gerente", "Quando for permuta, anota e passa pro corretor sênior", "Não, é isso"],
 };
 
+describe("onboarding rápido (padrão)", () => {
+  it("só as perguntas essenciais, sem jargão, e dá pra personalizar depois", async () => {
+    const { iniciar: ini, continuarPersonalizando } = await import("./conversa");
+    let e = ini();
+    const feitas: string[] = [];
+    for (let i = 0; i < 30 && !e.concluido; i++) {
+      feitas.push(e.perguntaAtual!);
+      e = pularPergunta(e);
+    }
+    expect(e.concluido).toBe(true);
+    expect(feitas.length).toBeLessThanOrEqual(10);
+    expect(feitas).not.toContain("vip");
+    expect(e.mensagens.at(-1)!.texto).toMatch(/já pode atender/);
+    e = continuarPersonalizando(e);
+    expect(e.concluido).toBe(false);
+    expect(e.perfil.campos.modo).toBe("completo");
+    expect(e.perguntaAtual).not.toBeNull();
+  });
+});
+
 describe("onboarding em conversa", () => {
   it("imobiliária completa: roteiro dinâmico, nunca repete e gera fluxo de 100+ etapas válido", () => {
     const { e, perguntas } = conversar(IMOBILIARIA);
@@ -66,7 +86,7 @@ describe("onboarding em conversa", () => {
     expect(workflow.nos.length).toBeGreaterThanOrEqual(100);
     expect(workflow.arestas.length).toBeGreaterThanOrEqual(200);
     expect(secoes.map((s) => s.titulo)).toEqual(expect.arrayContaining(["Entrada", "Compra", "Locação", "Alto padrão", "Visitas", "Inquilinos", "Fechamento"]));
-    expect(e.mensagens.at(-1)!.texto).toMatch(/etapas/);
+    expect(e.mensagens.at(-1)!.texto).toMatch(/Pronto/);
   });
 
   it("nenhum card fica em cima de outro", () => {
@@ -90,7 +110,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("aproveita informação dada de passagem e não pergunta de novo", () => {
-    let e = iniciar();
+    let e = iniciar("completo");
     e = responder(e, "Tenho uma clínica odontológica");
     expect(e.perfil.campos.categoria).toBe("clinica");
     e = responder(e, "Sorriso Feliz, em Santos", { campos: { empresa_nome: "Sorriso Feliz", cidade: "Santos", horario: "seg a sex 8h às 18h" } });
@@ -108,7 +128,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("site e Instagram analisados na hora: preenchem as respostas, pulam perguntas e mudam o fluxo", () => {
-    let e = responder(iniciar(), "Tenho uma imobiliária");
+    let e = responder(iniciar("completo"), "Tenho uma imobiliária");
     e = responder(e, "Lar Imóveis, Campinas");
     expect(e.perguntaAtual).toBe("site");
     const antes = gerarFluxo(e.perfil).workflow.nos.length;
@@ -132,7 +152,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("sem site nem Instagram segue a conversa normalmente", () => {
-    let e = responder(responder(iniciar(), "Pizzaria"), "Forno, BH");
+    let e = responder(responder(iniciar("completo"), "Pizzaria"), "Forno, BH");
     e = aplicarAnalise(e, { campos: {}, achados: [] });
     expect(e.perfil.campos.site).toBe("nao");
     expect(e.perguntaAtual).toBe("servicos");
@@ -149,7 +169,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("dúvida do dono: explica e repete a pergunta sem avançar", () => {
-    let e = responder(iniciar(), "Restaurante japonês");
+    let e = responder(iniciar("completo"), "Restaurante japonês");
     const atual = e.perguntaAtual;
     e = responder(e, "como assim?");
     expect(e.perguntaAtual).toBe(atual);
@@ -157,7 +177,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("dono apressado finaliza e ainda recebe um fluxo válido", () => {
-    let e = responder(iniciar(), "Oficina mecânica");
+    let e = responder(iniciar("completo"), "Oficina mecânica");
     e = finalizar(e);
     expect(e.concluido).toBe(true);
     const { workflow } = gerarFluxo(e.perfil);
@@ -178,7 +198,7 @@ describe("onboarding em conversa", () => {
   });
 
   it("cada resposta faz o fluxo crescer", () => {
-    let e = iniciar();
+    let e = iniciar("completo");
     const tamanhos = [gerarFluxo(e.perfil).workflow.nos.length];
     for (const r of ["Imobiliária", "Lar, Campinas", "Apartamentos", "visita; boleto", "seg a sex 9 às 18", "sim", "anota e me passa"]) {
       e = responder(e, r);

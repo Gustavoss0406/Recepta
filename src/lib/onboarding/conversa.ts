@@ -33,8 +33,9 @@ export interface Interpretacao {
 export const ABERTURA =
   "[excited] Oi! Eu sou a Recepta 👋 Vou montar a recepcionista virtual da sua empresa numa conversa rápida — e você vai ver o fluxo de atendimento se construindo aqui do lado.";
 
-export function iniciar(): EstadoOnboarding {
+export function iniciar(modo: "rapido" | "completo" = "rapido"): EstadoOnboarding {
   const p = perfilVazio();
+  if (modo === "completo") p.campos.modo = "completo";
   const q = proximaPergunta(p)!;
   return { perfil: p, mensagens: [{ papel: "recepta", texto: `${ABERTURA} ${q.texto(p)}` }], perguntaAtual: q.id, concluido: false };
 }
@@ -63,7 +64,10 @@ function fecharSeAcabou(e: EstadoOnboarding, prefixo: string): EstadoOnboarding 
       ...e.mensagens.slice(0, -1),
       {
         ...e.mensagens.at(-1)!,
-        texto: `${prefixo} [excited] Pronto! Montei um fluxo só seu, com ${c.nos} etapas e ${c.arestas} conexões — do "alô" à despedida, dentro e fora do horário. Bora testar a ${nome}?`.trim(),
+        texto: (e.perfil.campos.modo === "completo"
+          ? `${prefixo} [excited] Pronto! Montei um atendimento só seu — do "alô" à despedida, dentro e fora do horário. Bora testar a ${nome}?`
+          : `${prefixo} [excited] Pronto! A ${nome} já pode atender. Bora testar? Se quiser, depois eu faço mais umas perguntas pra deixar tudo do seu jeito.`
+        ).trim(),
       },
     ],
   };
@@ -192,4 +196,11 @@ function novasConexoes(antes: Perfil, depois: Perfil): { conectar: ConexaoNecess
       ? " Pra isso funcionar de verdade, conecta aqui embaixo, leva um minutinho. Se preferir, deixa pra depois que eu te lembro no final."
       : " Se quiser, dá pra conectar aqui embaixo agora, mas é opcional.",
   };
+}
+
+/** After the quick setup: unlock the niche and advanced questions ("personalizar mais"). */
+export function continuarPersonalizando(e: EstadoOnboarding): EstadoOnboarding {
+  const p = { ...e.perfil, campos: { ...e.perfil.campos, modo: "completo" } };
+  const msg = "[happy] Bora! Agora umas perguntas mais específicas do seu negócio. Pode pular qualquer uma.";
+  return fecharSeAcabou({ ...e, perfil: p, concluido: false, mensagens: [...e.mensagens, { papel: "dono", texto: "Quero personalizar mais" }, { papel: "recepta", texto: msg }] }, msg);
 }

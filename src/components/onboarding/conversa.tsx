@@ -8,7 +8,7 @@ import { Logo } from "@/components/ui/logo";
 import { FluxoVivo } from "./fluxo-vivo";
 import { ConectarInline } from "./conectar";
 import { conexoesDoPerfil } from "@/lib/onboarding/integracoes";
-import { onboardingConexoes, onboardingAnalisar, onboardingFinalizar, onboardingMensagem, onboardingPular, onboardingRecomecar } from "@/app/painel/comecar/actions";
+import { onboardingPersonalizar, onboardingConexoes, onboardingAnalisar, onboardingFinalizar, onboardingMensagem, onboardingPular, onboardingRecomecar } from "@/app/painel/comecar/actions";
 import { resumo, type EstadoOnboarding } from "@/lib/onboarding/conversa";
 import { gerarFluxo } from "@/lib/onboarding/gerador";
 import { pergunta } from "@/lib/onboarding/perguntas";
@@ -236,6 +236,9 @@ export function OnboardingConversa({
       {/* canvas: top strip on phones, right side on desktop */}
       <section className={cn("relative order-1 border-b border-border transition-[height] duration-500 lg:order-2 lg:h-auto lg:border-b-0 lg:border-l", canvasAberto ? "h-[72dvh]" : "h-[36dvh]")}>
         <FluxoVivo fluxo={fluxo} className="absolute inset-0" />
+        <p className="pointer-events-none absolute right-3 top-3 hidden rounded-full bg-white/85 px-3 py-1.5 text-xs text-muted-foreground shadow-[0_1px_3px_rgba(0,0,0,.08)] backdrop-blur sm:block">
+          É assim que ela vai atender. Você não precisa mexer aqui.
+        </p>
         <button
           type="button"
           onClick={() => setCanvasAberto((v) => !v)}
@@ -335,9 +338,15 @@ export function OnboardingConversa({
                     <Link href="/painel/comecar?passo=5" className="btn btn-primary btn-sm">
                       Testar minha recepcionista
                     </Link>
-                    <Link href={`/painel/agentes/${agenteId}?aba=workflow`} className="btn btn-secondary btn-sm">
-                      Abrir no editor
-                    </Link>
+                    {estado.perfil.campos.modo !== "completo" ? (
+                      <button type="button" onClick={() => aplicar(onboardingPersonalizar, "Quero personalizar mais")} className="btn btn-secondary btn-sm">
+                        Personalizar mais (opcional)
+                      </button>
+                    ) : (
+                      <Link href={`/painel/agentes/${agenteId}?aba=workflow`} className="btn btn-secondary btn-sm">
+                        Abrir no editor
+                      </Link>
+                    )}
                   </>
                 ) : (
                   <span className="text-sm text-muted-foreground">Criando sua recepcionista…</span>

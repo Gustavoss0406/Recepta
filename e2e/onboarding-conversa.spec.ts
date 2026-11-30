@@ -43,7 +43,14 @@ async function conversar(page: Page, persona: Record<string, string[]>, fotos: (
   const fila = Object.fromEntries(Object.entries(persona).map(([k, v]) => [k, [...v]]));
   const raiz = page.getByTestId("onboarding-conversa");
   for (let i = 0; i < 45; i++) {
-    if (await page.getByTestId("onboarding-pronto").isVisible()) break;
+    if (await page.getByTestId("onboarding-pronto").isVisible()) {
+      // quick setup done: go on to the niche and advanced questions (optional step)
+      const mais = page.getByRole("button", { name: "Personalizar mais (opcional)" });
+      if (!(await mais.isVisible())) break;
+      await mais.click();
+      await expect(page.getByTestId("onboarding-pronto")).toHaveCount(0, { timeout: 30_000 });
+      continue;
+    }
     const id = (await raiz.getAttribute("data-pergunta")) ?? "";
     const antes = await page.locator('[data-testid="mensagens"] > div').count();
     const resposta = fila[id]?.shift();
