@@ -60,7 +60,7 @@ export function ConectarInline({ conexao, conectada, oauth, aoConectar, compacto
           {c.campos.map((f) => (
             <label key={f.nome} className="block text-xs text-muted-foreground">
               {f.rotulo}
-              <input name={f.nome} type={f.tipo ?? "text"} placeholder={f.placeholder} autoComplete="off" required className="mt-1 h-9 w-full rounded-[10px] border border-border px-3 text-base text-foreground lg:text-sm" />
+              <input name={f.nome} type={f.tipo ?? "text"} placeholder={f.placeholder} autoComplete="off" required={!f.opcional} className="mt-1 h-9 w-full rounded-[10px] border border-border px-3 text-base text-foreground lg:text-sm" />
             </label>
           ))}
           {c.comoObter && <p className="text-[11px] leading-snug text-muted-foreground">{c.comoObter}</p>}

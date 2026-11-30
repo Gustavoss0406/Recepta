@@ -55,6 +55,7 @@ import { acaoPausar, acaoRestaurar, salvarSecao } from "../../actions";
 import { ttsConfigurado } from "@/server/voice/tts";
 import { MotorIA } from "@/components/painel/motor-ia";
 import { PlaygroundVoz } from "@/components/painel/playground-voz";
+import { WhatsAppCanal } from "@/components/painel/whatsapp-canal";
 import { HeroFluxo } from "@/components/painel/hero-fluxo";
 import { BannerAba, FundoFotos } from "@/components/painel/capa";
 
@@ -368,6 +369,7 @@ export default async function AgentePage({
           {aba === "seguranca" && (
             <SecaoSeguranca config={cfg} acao={acao("seguranca")} />
           )}
+          {aba === "canais" && <WhatsAppCanal orgId={s.org.id} publicado={agente.status === "publicado"} />}
           {aba === "canais" && (
             <SecaoCanais
               config={cfg}

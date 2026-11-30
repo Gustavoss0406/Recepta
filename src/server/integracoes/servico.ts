@@ -44,7 +44,10 @@ export async function conectar(orgId: string, id: string, campos: Credenciais) {
   const cred: Credenciais = {};
   for (const f of c.campos ?? []) {
     const v = (campos[f.nome] ?? "").trim();
-    if (!v) throw new ErroConector(`Preencha: ${f.rotulo}`);
+    if (!v) {
+      if (f.opcional) continue;
+      throw new ErroConector(`Preencha: ${f.rotulo}`);
+    }
     cred[f.nome] = v;
   }
   const conta = await a.testar(cred);

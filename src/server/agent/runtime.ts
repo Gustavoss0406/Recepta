@@ -522,7 +522,7 @@ export async function encerrarConversa(conversaId: string, opts: { duracaoS?: nu
   if (conv.status === "encerrada") return conv;
   const agora = opts.agora ?? new Date();
   const duracaoS = Math.max(1, Math.round(opts.duracaoS ?? (agora.getTime() - conv.iniciadaEm.getTime()) / 1000));
-  const cobraMinutos = !["teste_texto", "simulacao", "me_ligue"].includes(conv.canal);
+  const cobraMinutos = !["teste_texto", "simulacao", "me_ligue", "whatsapp"].includes(conv.canal);
   const minutosCobrados = cobraMinutos ? billableMinutes(duracaoS) : 0;
 
   const turnos = await db

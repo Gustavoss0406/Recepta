@@ -236,7 +236,7 @@ function FolhaConectar({ c, fechar }: { c: Conector; fechar: () => void }) {
           {c.campos?.map((f) => (
             <label key={f.nome} className="block">
               <span className="mb-1 block text-sm text-foreground">{f.rotulo}</span>
-              <input name={f.nome} type={f.tipo ?? "text"} placeholder={f.placeholder} required className="field" spellCheck={false} />
+              <input name={f.nome} type={f.tipo ?? "text"} placeholder={f.placeholder} required={!f.opcional} className="field" spellCheck={false} />
             </label>
           ))}
         </div>

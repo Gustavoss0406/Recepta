@@ -12,6 +12,7 @@ export interface Campo {
   tipo?: "text" | "password" | "url" | "email";
   placeholder?: string;
   ajuda?: string;
+  opcional?: boolean;
 }
 
 export interface Conector {
@@ -64,6 +65,7 @@ export const CONECTORES: Conector[] = [
     campos: [
       { nome: "token", rotulo: "Token de acesso permanente", tipo: SEGREDO },
       { nome: "phoneId", rotulo: "ID do número de telefone", placeholder: "1234567890" },
+      { nome: "appSecret", rotulo: "Chave secreta do app (para atender mensagens)", tipo: SEGREDO, opcional: true, ajuda: "Opcional para só enviar avisos; obrigatória para a recepcionista responder os clientes." },
     ],
     comoObter: "Meta for Developers › seu app › WhatsApp › Configuração da API: copie o ID do número e gere um token permanente de usuário do sistema.",
   },

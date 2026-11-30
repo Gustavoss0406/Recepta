@@ -10,11 +10,13 @@ import { executarSincronizacao } from "@/server/integracoes/servico";
 import { importarTodasAgendas, sincronizarEvento } from "@/server/agenda/agenda";
 import { executarSuite } from "@/server/testes/suite";
 import { rastrearEGuardar } from "@/server/empresa/rastreio";
+import { encerrarWhatsAppInativas, processarMensagem } from "@/server/whatsapp/entrada";
 
 const HANDLERS: Record<string, (p: Record<string, unknown>) => Promise<unknown>> = {
   "webhook.entregar": (p) => entregarWebhook(String(p.entregaId)),
   "integracao.sincronizar": (p) => executarSincronizacao(p as Parameters<typeof executarSincronizacao>[0]),
   "testes.suite": (p) => executarSuite(String(p.orgId), String(p.agenteId), { rodadas: Number(p.rodadas) || 1 }),
+  "whatsapp.mensagem": (p) => processarMensagem(p as Parameters<typeof processarMensagem>[0]),
   "empresa.rastrear": (p) => rastrearEGuardar(String(p.orgId), String(p.agenteId), p as { nome?: string; cidade?: string; site?: string; instagram?: string }),
   "agenda.sincronizar": (p) => sincronizarEvento(p as { eventoId: string; tentativa?: number }),
 };
@@ -41,6 +43,7 @@ const periodicas: { nome: string; aCada: number; ultimo: number; f: () => Promis
   { nome: "faturamento.inadimplencia", aCada: 10 * 60_000, ultimo: 0, f: () => processarInadimplencia() },
   { nome: "lgpd.retencao", aCada: 60 * 60_000, ultimo: 0, f: () => aplicarRetencao() },
   { nome: "agenda.importar_google", aCada: 5 * 60_000, ultimo: 0, f: () => importarTodasAgendas() },
+  { nome: "whatsapp.encerrar_inativas", aCada: 10 * 60_000, ultimo: 0, f: () => encerrarWhatsAppInativas() },
 ];
 
 async function ciclo() {
