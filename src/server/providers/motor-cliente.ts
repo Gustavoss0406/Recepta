@@ -88,8 +88,28 @@ function comReserva(principal: Llm, reserva: Llm): Llm {
 }
 
 /** The engine for an agent's calls: RecepIA unless the agent picked another provider with a saved key. */
-export async function getLlmDoAgente(orgId: string, config: Pick<AgentConfig, "motor">): Promise<Llm> {
-  const recepia = await getLlm();
+let privada: { chave: string; llm: Llm } | null = null;
+
+/**
+ * RecepIA in private mode (the default): the same rotation, but only with providers whose terms
+ * don't allow training on the data. Falls back to the full rotation only if no private provider is configured.
+ */
+async function recepiaDoAgente(semTreino: boolean): Promise<Llm> {
+  const base = await getLlm();
+  const { LlmRotativo, provedoresPadrao } = await import("./llm-rotacao");
+  if (!semTreino || !(base instanceof LlmRotativo)) return base;
+  const ps = provedoresPadrao().filter((p) => !p.treina);
+  if (!ps.length) {
+    console.warn("[privacidade] nenhum provedor sem treino configurado; usando a rotação completa");
+    return base;
+  }
+  const chave = ps.map((p) => p.id).join(",");
+  if (privada?.chave !== chave) privada = { chave, llm: new LlmRotativo(ps) };
+  return privada.llm;
+}
+
+export async function getLlmDoAgente(orgId: string, config: Pick<AgentConfig, "motor"> & Partial<Pick<AgentConfig, "privacidade">>): Promise<Llm> {
+  const recepia = await recepiaDoAgente(config.privacidade?.semTreino !== false);
   const id = config.motor?.provedor ?? "recepia";
   if (id === "recepia") return recepia;
   const chave = await chaveDe(orgId, id);

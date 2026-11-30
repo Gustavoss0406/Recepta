@@ -44,6 +44,8 @@ const COLUMNS = [
     title: "Legal",
     links: [
       ["Privacidade (LGPD)", "/privacidade"],
+      ["Segurança e dados", "/seguranca"],
+      ["Contrato de dados (DPA)", "/dpa"],
       ["Termos de uso", "/#seguranca"],
       ["Acordo de dados (DPA)", "/#seguranca"],
     ],

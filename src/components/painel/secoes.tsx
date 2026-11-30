@@ -366,6 +366,10 @@ export function SecaoSeguranca({ config, acao }: { config: AgentConfig; acao: Ac
   const s = config.seguranca;
   return (
     <Form acao={acao}>
+      <Grupo titulo="Privacidade dos dados" ajuda="Vale para tudo o que a recepcionista ouve e responde.">
+        <Toggle name="semTreino" defaultChecked={config.privacidade?.semTreino ?? true} label="Só usar IA que não treina com os seus dados" descricao="A RecepIA usa apenas provedores que, pelos termos deles, não usam as conversas para treinar modelos. Recomendado para saúde, jurídico e seguros." />
+        <Toggle name="gravarAudio" defaultChecked={config.privacidade?.gravarAudio ?? true} label="Gravar o áudio das ligações" descricao="Desligado, fica só a transcrição e o resumo. A saudação continua avisando sobre o registro da ligação." />
+      </Grupo>
       <Grupo titulo="Temas proibidos" ajuda="Um por linha. Ela se recusa educadamente.">
         <Area name="temasProibidos" defaultValue={s.temasProibidos.join("\n")} />
       </Grupo>

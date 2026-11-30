@@ -132,6 +132,7 @@ export function patchDeForm(secao: Secao, fd: FormData, atual: AgentConfig): Par
           silencioEncerrarS: Number(s(fd, "silencioEncerrarS") || 20),
           bloquearSpam: b(fd, "bloquearSpam"),
         },
+        privacidade: { semTreino: b(fd, "semTreino"), gravarAudio: b(fd, "gravarAudio") },
       };
     case "widget":
       return {

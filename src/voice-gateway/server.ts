@@ -49,7 +49,7 @@ export async function rodarPipeline(sessao: Sessao, t: Transporte) {
       agenteId: sessao.agenteId,
       canal: sessao.canal,
       de: sessao.de,
-      alvo: sessao.canal === "teste_voz" ? "rascunho" : "publicado",
+      alvo: sessao.canal === "teste_voz" || sessao.canal === "me_ligue" ? "rascunho" : "publicado",
     });
     conversaId = ini.conversaId;
     iniciada = { conversa_id: conversaId, modo_demo: ini.modoDemo, modo_recado: ini.modoRecado };
@@ -62,8 +62,9 @@ export async function rodarPipeline(sessao: Sessao, t: Transporte) {
   }
 
   const [org] = await getDb().select().from(schema.organizacoes).where(eq(schema.organizacoes.id, sessao.orgId));
-  const gravador = org.retencaoAudioDias > 0 && t.formatoTts !== "mp3" ? new Gravador(t.formatoTts) : null;
   const { config } = await configParaConversa(sessao.orgId, sessao.agenteId, versaoId ? { versaoId } : "rascunho");
+  // no audio is stored when the business turned recording off (transcript and summary stay)
+  const gravador = org.retencaoAudioDias > 0 && config.privacidade?.gravarAudio !== false && t.formatoTts !== "mp3" ? new Gravador(t.formatoTts) : null;
   t.enviarEvento({ tipo: "sessao.iniciada", ...iniciada, tts: ttsConfigurado(config.voz.vozId) });
   let falando: AbortController | null = null;
   let ocupado = false;

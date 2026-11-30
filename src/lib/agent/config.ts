@@ -87,6 +87,8 @@ export const agentConfigSchema = z.object({
     bloquearSpam: z.boolean(),
   }),
   modelo: z.enum(["padrao", "avancado"]),
+  /** Data protection: by default only AI providers that don't train on customer data, and the call audio is recorded. */
+  privacidade: z.object({ semTreino: z.boolean().default(true), gravarAudio: z.boolean().default(true) }).default({ semTreino: true, gravarAudio: true }),
   /** AI engine for the calls: RecepIA (free, default) or a provider with the customer's own key. */
   motor: z.object({ provedor: z.enum(IDS_MOTOR), modelo: z.string().max(80).default("") }).default({ provedor: "recepia", modelo: "" }),
   workflow: workflowSchema.default(workflowPadrao),

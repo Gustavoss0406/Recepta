@@ -22,6 +22,8 @@ export class ErroSemMotor extends Error {
 }
 
 export interface Provedor {
+  /** The provider's terms allow using prompts/outputs for training (free tiers). Excluded in private mode. */
+  treina?: boolean;
   id: string;
   baseURL: string;
   chave: string;
@@ -203,6 +205,8 @@ export function provedoresPadrao(): Provedor[] {
       p.push({
         id,
         baseURL: "https://integrate.api.nvidia.com/v1",
+        // free API catalog (trial terms): treated as possibly training, so it is left out in private mode
+        treina: true,
         chave: process.env.NVIDIA_API_KEY,
         // PT-BR test with the receptionist tools: with reasoning on, both Nemotron models looked things up
         // instead of inventing (0.8–4.6 s); with it off they were faster but made up answers.
@@ -227,6 +231,8 @@ export function provedoresPadrao(): Provedor[] {
       p.push({
         id,
         baseURL: "https://openrouter.ai/api/v1",
+        // ":free" models are served by third parties that may log and train on prompts
+        treina: true,
         chave: process.env.OPENROUTER_API_KEY,
         modelos: modelosOpenRouter,
         timeoutMs: 12000,

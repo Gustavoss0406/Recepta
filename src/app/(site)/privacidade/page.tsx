@@ -3,7 +3,7 @@ import { brand } from "@/config/brand";
 
 export const metadata = { title: "Política de privacidade" };
 
-const ATUALIZADA = "18 de novembro de 2026";
+const ATUALIZADA = "30 de novembro de 2026";
 
 function S({ id, titulo, children }: { id: string; titulo: string; children: React.ReactNode }) {
   return (
@@ -62,23 +62,21 @@ export default async function PrivacidadePage() {
         <S id="ia" titulo="4. Fornecedores de inteligência artificial e uso para treino">
           <p>
             Para entender e responder em tempo real, o conteúdo das ligações (texto transcrito e as respostas) é processado por fornecedores de modelos de linguagem, de transcrição e de
-            voz. Para manter o preço acessível, usamos <strong>camadas gratuitas</strong> de provedores de modelos de linguagem, em rodízio:
+            voz. A RecepIA usa provedores de modelos de linguagem em rodízio e funciona em <strong>modo privado por padrão</strong>:
           </p>
           <ul>
             <li>
-              <strong>Groq</strong> (Estados Unidos), camada gratuita.
+              <strong>Modo privado (padrão):</strong> só Groq e OVHcloud, provedores que, pelos seus termos, não usam o conteúdo enviado para treinar modelos.
             </li>
             <li>
-              <strong>OpenRouter</strong> (Estados Unidos), modelos gratuitos, que repassam o conteúdo ao provedor de cada modelo (por exemplo, NVIDIA e Google).
+              <strong>Modo de capacidade (opcional, desligando o modo privado):</strong> inclui as camadas gratuitas da NVIDIA e do OpenRouter, que{" "}
+              <strong>podem reter o conteúdo e usá-lo para melhorar ou treinar modelos</strong>.
+            </li>
+            <li>
+              <strong>Chave própria:</strong> o cliente pode conectar a sua conta de OpenAI, Anthropic, Google, OpenCode ou DeepSeek, e o tratamento segue o contrato dele com o provedor.
             </li>
           </ul>
-          <p>
-            <strong>Importante:</strong> nas camadas gratuitas, alguns desses provedores <strong>podem reter o conteúdo enviado e usá-lo para melhorar ou treinar os seus modelos</strong>,
-            conforme as políticas de cada um. Por isso, recomendamos que nenhuma informação sensível desnecessária seja coletada no atendimento, e mascaramos CPF e cartões antes do envio.
-          </p>
-          <p>
-            Clientes que precisem de garantia de não retenção e não treino podem solicitar o modo de processamento dedicado, sem camadas gratuitas, pelo e-mail {brand.privacyEmail}.
-          </p>
+          <p>Em todos os modos, CPF e números de cartão são mascarados antes do envio. A lista completa de suboperadores está em /seguranca, e o contrato de tratamento de dados, em /dpa.</p>
           <p>Outros fornecedores: transcrição de voz (Deepgram, EUA), síntese de voz (ElevenLabs, EUA, ou motor próprio hospedado pela {brand.name}), telefonia (Twilio, EUA) e pagamentos (Asaas, Brasil).</p>
         </S>
 

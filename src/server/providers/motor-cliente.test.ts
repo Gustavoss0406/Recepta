@@ -23,3 +23,15 @@ describe("motor do cliente", () => {
     expect(new Headers(init.headers).get("authorization")).toBe("Bearer sk-cliente");
   });
 });
+
+describe("modo privado da RecepIA", () => {
+  it("provedores gratuitos que podem treinar ficam marcados (e saem no modo privado)", async () => {
+    const env = { ...process.env };
+    Object.assign(process.env, { LLM_PROVEDORES: "nvidia,groq,ovh,openrouter", GROQ_API_KEY: "x", NVIDIA_API_KEY: "x", OPENROUTER_API_KEY: "x" });
+    const { provedoresPadrao } = await import("./llm-rotacao");
+    const ps = provedoresPadrao();
+    expect(ps.filter((p) => !p.treina).map((p) => p.id)).toEqual(["groq", "ovh"]);
+    expect(ps.filter((p) => p.treina).map((p) => p.id)).toEqual(["nvidia", "openrouter"]);
+    process.env = env;
+  });
+});

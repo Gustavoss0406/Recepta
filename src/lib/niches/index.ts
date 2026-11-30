@@ -44,6 +44,7 @@ const comum = (nome: string, cidade = "") => ({
   seguranca: SEGURANCA_PADRAO,
   modelo: "padrao" as const,
   motor: { provedor: "recepia" as const, modelo: "" },
+  privacidade: { semTreino: true, gravarAudio: true },
   widget: { cor: "#000000", texto: "Fale com a gente", ativo: true, dominios: [] },
   workflow: workflowPadrao(),
 });
